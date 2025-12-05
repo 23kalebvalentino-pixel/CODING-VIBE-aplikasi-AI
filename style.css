@@ -1,0 +1,170 @@
+/* Base Styles */
+:root {
+    --color-dark-navy: #0B2447;
+    --color-medium-blue: #19376D;
+    --color-light-teal: #A5D7E8;
+    --color-orange-accent: #FF694E;
+    --color-white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace; /* Monospace font for a tech/code feel */
+    background-color: var(--color-dark-navy);
+    color: var(--color-light-teal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header and Logo */
+.header {
+    background-color: var(--color-medium-blue);
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 3px solid var(--color-orange-accent);
+}
+
+.logo {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--color-orange-accent); /* Logo stands out */
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Main Container and Responsiveness */
+.container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 40px 20px;
+    flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--color-medium-blue);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    width: 100%; /* Default to full width for mobile */
+    max-width: 550px; /* Maximum width for larger screens */
+    border: 1px solid var(--color-light-teal);
+}
+
+.card h2 {
+    color: var(--color-light-teal);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+/* Textarea Styling */
+textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: var(--color-dark-navy);
+    color: var(--color-light-teal);
+    border: 2px solid var(--color-light-teal);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    border-color: var(--color-orange-accent);
+}
+
+/* Output Area */
+.output-box {
+    background-color: var(--color-dark-navy);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid var(--color-light-teal);
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.morse-code, .plain-text {
+    word-break: break-all;
+    flex-grow: 1;
+    font-size: 1.1em;
+    line-height: 1.5;
+    white-space: pre-wrap; /* Preserve formatting for readability */
+}
+
+/* Copy Button */
+.copy-btn {
+    background-color: var(--color-orange-accent);
+    color: var(--color-white);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    flex-shrink: 0;
+    align-self: flex-end;
+}
+
+.copy-btn:hover {
+    background-color: #FF8F6A; /* Lighter orange on hover */
+}
+
+.copy-btn:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-medium-blue);
+    padding: 15px 0;
+    text-align: center;
+    font-size: 0.9em;
+    border-top: 1px solid var(--color-orange-accent);
+}
+
+/* --- Media Queries for Desktop Layout (Responsiveness) --- */
+@media (min-width: 1150px) {
+    .container {
+        flex-direction: row; /* Layout cards side-by-side */
+        align-items: flex-start;
+    }
+
+    .card {
+        width: calc(50% - 15px); /* Two cards side-by-side with gap */
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 2em;
+    }
+    .card {
+        padding: 20px;
+    }
+    .output-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .copy-btn {
+        margin-top: 10px;
+    }
+}

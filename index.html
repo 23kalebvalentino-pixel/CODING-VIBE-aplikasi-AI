@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morser - Online Morse Code Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1 class="logo">Morser</h1>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Text to Morse</h2>
+            <textarea id="textInput" placeholder="Enter text here... (e.g., HELLO WORLD)" rows="6"></textarea>
+            <div class="output-box">
+                <p id="morseOutput" class="morse-code"></p>
+                <button onclick="copyToClipboard('morseOutput')" class="copy-btn">Copy Morse</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Morse to Text</h2>
+            <textarea id="morseInput" placeholder="Enter Morse code here... (use '.' for Dit, '-' for Dah, ' ' for letter break, '/' for word break)" rows="6"></textarea>
+            <div class="output-box">
+                <p id="textOutput" class="plain-text"></p>
+                <button onclick="copyToClipboard('textOutput')" class="copy-btn">Copy Text</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Morser Translator</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
